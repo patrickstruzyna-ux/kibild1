@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">VisioGen</string>
+    <string name="title_activity_main">VisioGen</string>
+    <string name="package_name">com.visiogen.app</string>
+    <string name="custom_url_scheme">com.visiogen.app</string>
+
+    <!-- App Beschreibung -->
+    <string name="app_description">VisioGen - KI-gestützte Bildgenerierung mit Sprache oder Text. Erstelle einzigartige Kunstwerke in verschiedenen Stilen.</string>
+
+    <!-- Berechtigungen -->
+    <string name="permission_microphone_rationale">Diese App benötigt Mikrofon-Zugriff für die Spracherkennung zur Texteingabe.</string>
+    <string name="permission_storage_rationale">Diese App benötigt Speicher-Zugriff zum Speichern und Teilen von generierten Bildern.</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">AI Image Generator</string>
+    <string name="title_activity_main">AI Image Generator</string>
+    <string name="package_name">com.ki.bildgenerator</string>
+    <string name="custom_url_scheme">com.ki.bildgenerator</string>
+    
+    <!-- App Description -->
+    <string name="app_description">Create unique AI images with voice or text</string>
+    
+    <!-- Permissions -->
+    <string name="permission_microphone_rationale">This app needs microphone access for speech recognition to convert voice to text.</string>
+    <string name="permission_storage_rationale">This app needs storage access to save and share generated images.</string>
+</resources>

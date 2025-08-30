@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(tar:*)",
+      "Bash(.)",
+      "Bash(kibild)",
+      "Bash(mkdir:*)",
+      "Bash(cp:*)",
+      "Bash(*.tsx)",
+      "Bash(*.json)",
+      "Bash(*.md)",
+      "Bash(components/ hooks/ android/app/src/ android/app/*.gradle )",
+      "Bash(android/app/proguard-rules.pro android/*.gradle android/*.properties )",
+      "Bash(android/gradlew:*)",
+      "Bash(android/gradle/ android/settings.gradle )",
+      "Bash(android/variables.gradle android/capacitor.settings.gradle )",
+      "Bash(capacitor.config.json scripts/ resources/ )",
+      "Bash(/tmp/ki-bildgenerator-minimal/)",
+      "Bash(true)",
+      "Bash(npm run build:*)",
+      "Bash(npm run sync:*)",
+      "Bash(./gradlew:*)",
+      "Bash(keytool:*)"
+    ],
+    "additionalDirectories": [
+      "Z:\\z"
+    ]
+  }
+}

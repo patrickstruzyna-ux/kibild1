@@ -1,0 +1,7 @@
+{
+  "name": "VisioGen",
+  "description": "Eine App, die per Spracheingabe einen Prompt für einen Bildgenerator erstellt, das Bild anzeigt und in einer Galerie speichert.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

@@ -1,0 +1,262 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Poppins:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* VisioGen Custom Colors */
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Dark Mode Colors */
+  --primary-dark: #1A1A2E;
+  --logo-bg: #1B1B2F;
+  --electric-blue: #00BFFF;
+  --neon-pink: #FF00FF;
+  --vibrant-green: #00FF00;
+  --bright-yellow: #FFFF00;
+  
+  /* Light Mode Colors - Complementary to dark theme */
+  --primary-light: #F0F2F5;
+  --secondary-light: #FFFFFF;
+  --card-light: #FAFBFC;
+  --text-light: #1A1A2E;
+  --text-secondary-light: #4A5568;
+  --border-light: #D1D5DB;
+  --accent-light-blue: #0066CC;
+  --accent-light-pink: #CC0099;
+  --accent-light-green: #009966;
+  --accent-light-yellow: #CC9900;
+}
+
+/* Custom Background Classes */
+.bg-primary-dark {
+  background-color: var(--primary-dark);
+}
+
+.bg-logo-bg {
+  background-color: var(--logo-bg);
+}
+
+.bg-primary-light {
+  background-color: var(--primary-light);
+}
+
+.bg-secondary-light {
+  background-color: var(--secondary-light);
+}
+
+.bg-card-light {
+  background-color: var(--card-light);
+}
+
+/* Light mode accent colors */
+.text-accent-light-blue {
+  color: var(--accent-light-blue);
+}
+
+.text-accent-light-pink {
+  color: var(--accent-light-pink);
+}
+
+.text-accent-light-green {
+  color: var(--accent-light-green);
+}
+
+.text-accent-light-yellow {
+  color: var(--accent-light-yellow);
+}
+
+.bg-accent-light-blue {
+  background-color: var(--accent-light-blue);
+}
+
+.bg-accent-light-green {
+  background-color: var(--accent-light-green);
+}
+
+.border-accent-light-blue {
+  border-color: var(--accent-light-blue);
+}
+
+/* Accent Color Classes */
+.text-electric-blue {
+  color: var(--electric-blue);
+}
+
+.text-neon-pink {
+  color: var(--neon-pink);
+}
+
+.text-vibrant-green {
+  color: var(--vibrant-green);
+}
+
+.text-bright-yellow {
+  color: var(--bright-yellow);
+}
+
+.bg-electric-blue {
+  background-color: var(--electric-blue);
+}
+
+.bg-neon-pink {
+  background-color: var(--neon-pink);
+}
+
+.bg-vibrant-green {
+  background-color: var(--vibrant-green);
+}
+
+.bg-bright-yellow {
+  background-color: var(--bright-yellow);
+}
+
+.border-electric-blue {
+  border-color: var(--electric-blue);
+}
+
+.border-neon-pink {
+  border-color: var(--neon-pink);
+}
+
+.border-vibrant-green {
+  border-color: var(--vibrant-green);
+}
+
+.border-bright-yellow {
+  border-color: var(--bright-yellow);
+}
+
+/* Hover effects */
+.hover-electric-blue:hover {
+  background-color: var(--electric-blue);
+  color: white;
+}
+
+.hover-neon-pink:hover {
+  background-color: var(--neon-pink);
+  color: white;
+}
+
+.hover-vibrant-green:hover {
+  background-color: var(--vibrant-green);
+  color: white;
+}
+
+.hover-bright-yellow:hover {
+  background-color: var(--bright-yellow);
+  color: black;
+}
+
+/* Focus states */
+.focus-electric-blue:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--electric-blue);
+}
+
+/* Gradient backgrounds for accents */
+.bg-gradient-accent {
+  background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink), var(--vibrant-green));
+}
+
+.bg-gradient-radial {
+  background: radial-gradient(circle, currentColor, transparent);
+}
+
+/* Welcome Screen Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-15px) scale(1.1); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-10px) scale(0.95); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float-delayed 8s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.animate-float-slow {
+  animation: float-slow 10s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+#root {
+  margin: auto;
+  font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+/* Modern glassmorphism effects */
+.glass-effect {
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-effect-dark {
+  backdrop-filter: blur(10px);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth transitions for all interactive elements */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Dark mode scrollbar */
+.dark ::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}

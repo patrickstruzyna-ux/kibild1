@@ -1,0 +1,17 @@
+
+{
+  "appId": "com.visiogen.app",
+  "appName": "VisioGen",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  },
+  "server": {
+    "cleartext": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

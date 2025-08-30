@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KI Bildgenerator - Icon Generator</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        canvas { border: 1px solid #ccc; margin: 10px; }
+        .icon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+        .icon-item { text-align: center; }
+        button { padding: 10px 20px; margin: 5px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h1>KI Bildgenerator - Icon Generator</h1>
+    <p>Klicken Sie auf "Icons generieren" um alle benötigten App-Icons zu erstellen.</p>
+    
+    <button onclick="generateIcons()">Icons generieren</button>
+    <button onclick="downloadAll()">Alle herunterladen</button>
+    
+    <div id="icons" class="icon-grid"></div>
+
+    <script>
+        const iconSizes = [
+            { name: 'ic_launcher', size: 48, folder: 'mipmap-mdpi' },
+            { name: 'ic_launcher', size: 72, folder: 'mipmap-hdpi' },
+            { name: 'ic_launcher', size: 96, folder: 'mipmap-xhdpi' },
+            { name: 'ic_launcher', size: 144, folder: 'mipmap-xxhdpi' },
+            { name: 'ic_launcher', size: 192, folder: 'mipmap-xxxhdpi' },
+            { name: 'ic_launcher_round', size: 48, folder: 'mipmap-mdpi' },
+            { name: 'ic_launcher_round', size: 72, folder: 'mipmap-hdpi' },
+            { name: 'ic_launcher_round', size: 96, folder: 'mipmap-xhdpi' },
+            { name: 'ic_launcher_round', size: 144, folder: 'mipmap-xxhdpi' },
+            { name: 'ic_launcher_round', size: 192, folder: 'mipmap-xxxhdpi' },
+            { name: 'ic_launcher_foreground', size: 108, folder: 'mipmap-mdpi' },
+            { name: 'ic_launcher_foreground', size: 162, folder: 'mipmap-hdpi' },
+            { name: 'ic_launcher_foreground', size: 216, folder: 'mipmap-xhdpi' },
+            { name: 'ic_launcher_foreground', size: 324, folder: 'mipmap-xxhdpi' },
+            { name: 'ic_launcher_foreground', size: 432, folder: 'mipmap-xxxhdpi' }
+        ];
+
+        function drawIcon(canvas, size, isRound = false, isForeground = false) {
+            const ctx = canvas.getContext('2d');
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            if (isForeground) {
+                // Transparent background for foreground
+                ctx.fillStyle = 'transparent';
+                ctx.fillRect(0, 0, size, size);
+                
+                // Draw icon in center (smaller for adaptive icon)
+                const iconSize = size * 0.6;
+                const offset = (size - iconSize) / 2;
+                drawMainIcon(ctx, offset, offset, iconSize);
+            } else {
+                // Background gradient
+                const gradient = ctx.createLinearGradient(0, 0, size, size);
+                gradient.addColorStop(0, '#667eea');
+                gradient.addColorStop(1, '#764ba2');
+                
+                if (isRound) {
+                    // Round icon
+                    ctx.beginPath();
+                    ctx.arc(size/2, size/2, size/2, 0, 2 * Math.PI);
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                } else {
+                    // Square icon with rounded corners
+                    const radius = size * 0.1;
+                    ctx.beginPath();
+                    ctx.roundRect(0, 0, size, size, radius);
+                    ctx.fillStyle = gradient;
+                    ctx.fill();
+                }
+                
+                // Draw main icon
+                drawMainIcon(ctx, size * 0.2, size * 0.2, size * 0.6);
+            }
+        }
+        
+        function drawMainIcon(ctx, x, y, size) {
+            // AI/Brain icon
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = size * 0.05;
+            
+            // Brain outline
+            ctx.beginPath();
+            ctx.ellipse(x + size/2, y + size/2, size * 0.35, size * 0.4, 0, 0, 2 * Math.PI);
+            ctx.stroke();
+            
+            // Neural network lines
+            const points = [
+                [x + size * 0.3, y + size * 0.3],
+                [x + size * 0.7, y + size * 0.3],
+                [x + size * 0.2, y + size * 0.5],
+                [x + size * 0.8, y + size * 0.5],
+                [x + size * 0.3, y + size * 0.7],
+                [x + size * 0.7, y + size * 0.7]
+            ];
+            
+            // Draw connections
+            ctx.lineWidth = size * 0.02;
+            for (let i = 0; i < points.length; i++) {
+                for (let j = i + 1; j < points.length; j++) {
+                    ctx.beginPath();
+                    ctx.moveTo(points[i][0], points[i][1]);
+                    ctx.lineTo(points[j][0], points[j][1]);
+                    ctx.stroke();
+                }
+            }
+            
+            // Draw nodes
+            ctx.fillStyle = 'white';
+            points.forEach(point => {
+                ctx.beginPath();
+                ctx.arc(point[0], point[1], size * 0.03, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            // Camera/Image icon in center
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.roundRect(x + size * 0.4, y + size * 0.45, size * 0.2, size * 0.15, size * 0.02);
+            ctx.fill();
+            
+            // Lens
+            ctx.strokeStyle = '#667eea';
+            ctx.lineWidth = size * 0.01;
+            ctx.beginPath();
+            ctx.arc(x + size * 0.5, y + size * 0.525, size * 0.05, 0, 2 * Math.PI);
+            ctx.stroke();
+        }
+
+        function generateIcons() {
+            const container = document.getElementById('icons');
+            container.innerHTML = '';
+            
+            iconSizes.forEach(icon => {
+                const div = document.createElement('div');
+                div.className = 'icon-item';
+                
+                const canvas = document.createElement('canvas');
+                const isRound = icon.name.includes('round');
+                const isForeground = icon.name.includes('foreground');
+                
+                drawIcon(canvas, icon.size, isRound, isForeground);
+                
+                const label = document.createElement('p');
+                label.textContent = `${icon.name} (${icon.size}x${icon.size})`;
+                
+                const downloadBtn = document.createElement('button');
+                downloadBtn.textContent = 'Download';
+                downloadBtn.onclick = () => downloadIcon(canvas, `${icon.name}_${icon.size}.png`);
+                
+                div.appendChild(canvas);
+                div.appendChild(label);
+                div.appendChild(downloadBtn);
+                container.appendChild(div);
+            });
+        }
+        
+        function downloadIcon(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        function downloadAll() {
+            const canvases = document.querySelectorAll('canvas');
+            canvases.forEach((canvas, index) => {
+                setTimeout(() => {
+                    const icon = iconSizes[index];
+                    downloadIcon(canvas, `${icon.name}_${icon.size}.png`);
+                }, index * 200);
+            });
+        }
+        
+        // Add roundRect polyfill for older browsers
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function(x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+    </script>
+</body>
+</html>
